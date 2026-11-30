@@ -419,6 +419,9 @@
       var mk = s.desk && s.desk.market_mode, mm = s.desk && s.desk.market || {};
       market.hidden = !mk; market.className = "pill" + (mk === "RED" ? " red" : "");
       market.textContent = mk === "RED" ? "Red mode · SOL " + (mm.sol_h1 != null ? sgnPct(mm.sol_h1, 1) : "n/a") + " 1h" : mk === "QUIET" ? "Quiet" : "Green market";
+      var sh = (s.desk && s.desk.shadow) || {};
+      if (sh.label) market.textContent += " · " + sh.label;
+      if (sh.mode === "shadow" && sh.would_block) market.textContent += " · shadow would-block " + sh.would_block;
       botsTitle.textContent = "Bots · " + runningCount() + " running";
       paintChart();
       var o = lastOrder(), anyTrade = (D.chart && (D.chart.events || []).length) || positions().length || (o && o.bot !== "test" && o.status === "done");
